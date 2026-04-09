@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+body {
+  font-family: 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 350px;
+}
+h1 { text-align: center; color: #333; }
+input {
+  width: 70%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;
+}
+button {
+  padding: 10px 15px; border: none; border-radius: 5px;
+  background: #66a6ff; color: white; cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background: #89f7fe; }
+ul { list-style: none; padding: 0; margin-top: 20px; }
+li {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px; margin-bottom: 10px; border-radius: 5px;
+  background: #f0f0f0; transition: 0.3s;
+}
+li.completed { text-decoration: line-through; color: gray; background: #d3f8d3; }
+li button { background: #ff6b6b; padding: 5px 10px; }
+li button:hover { background: #ff8787; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>To-Do List</h1>
+  <input type="text" id="taskInput" placeholder="Add a new task...">
+  <button id="addBtn">Add</button>
+  <ul id="taskList"></ul>
+</div>
+<script>
+const taskInput = document.getElementById('taskInput');
+const addBtn = document.getElementById('addBtn');
+const taskList = document.getElementById('taskList');
+
+addBtn.addEventListener('click', () => {
+  if(taskInput.value === '') return;
+  const li = document.createElement('li');
+  li.textContent = taskInput.value;
+  li.addEventListener('click', () => li.classList.toggle('completed'));
+  const delBtn = document.createElement('button');
+  delBtn.textContent = 'Delete';
+  delBtn.addEventListener('click', () => li.remove());
+  li.appendChild(delBtn);
+  taskList.appendChild(li);
+  taskInput.value = '';
+});
+</script>
+</body>
+</html>
